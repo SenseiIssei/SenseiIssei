@@ -1,14 +1,24 @@
 [
   {
-    "id": "pythia",
-    "name": "Pythia",
-    "repo": "SenseiIssei/Pythia",
-    "kanji": "神託",
-    "desc": "Paper-first trading cockpit with a research lab that counts every try.",
+    "id": "caruspex",
+    "name": "Caruspex",
+    "repo": "SenseiIssei/Caruspex",
+    "kanji": "診断",
+    "desc": "Diagnostics for every car brand: UDS, BMW ENET, DoIP, Tesla over CAN, EV battery health. 18 languages.",
     "stack": [
       "Rust",
-      "Python",
-      "Tauri"
+      "Tauri 2"
+    ]
+  },
+  {
+    "id": "fude",
+    "name": "fude",
+    "repo": "SenseiIssei/fude",
+    "kanji": "筆",
+    "desc": "Light painting app for pen tablets. Opens in 25 ms, one 11 MB file, layers and PSD included.",
+    "stack": [
+      "Rust",
+      "wgpu"
     ]
   },
   {
@@ -35,14 +45,27 @@
     ]
   },
   {
-    "id": "caruspex",
-    "name": "Caruspex",
-    "repo": "SenseiIssei/Caruspex",
-    "kanji": "診断",
-    "desc": "Diagnostics for every car brand: UDS, BMW ENET, DoIP, Tesla over CAN, EV battery health. 18 languages.",
+    "id": "pythia",
+    "name": "Pythia",
+    "repo": "SenseiIssei/Pythia",
+    "kanji": "神託",
+    "desc": "Paper-first trading cockpit with a research lab that counts every try.",
     "stack": [
       "Rust",
-      "Tauri 2"
+      "Python",
+      "Tauri"
+    ]
+  },
+  {
+    "id": "lean-agent",
+    "name": "lean-agent",
+    "repo": "SenseiIssei/lean-agent",
+    "kanji": "軽",
+    "desc": "A skill that makes coding agents write software with little RAM and an idle CPU, and prove it.",
+    "stack": [
+      "Agent skill",
+      "PowerShell",
+      "Shell"
     ]
   },
   {
@@ -56,16 +79,6 @@
       "Rust",
       "Tauri",
       "React"
-    ]
-  },
-  {
-    "id": "codeforge",
-    "name": "CodeForge",
-    "repo": "SenseiIssei/CodeForge",
-    "kanji": "鍛錬",
-    "desc": "Learn to code and prep for interviews in one desktop app. Seven languages, English and German.",
-    "stack": [
-      "Python"
     ]
   }
 ]

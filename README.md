@@ -11,12 +11,13 @@ By day I write C++ machine vision software for automotive production: cameras, a
 <br/>
 
 <p align="center">
-  <a href="https://github.com/SenseiIssei/Pythia"><img src="assets/cards/pythia.svg" width="49%" alt="Pythia" /></a>
+  <a href="https://github.com/SenseiIssei/Caruspex"><img src="assets/cards/caruspex.svg" width="49%" alt="Caruspex" /></a>
+  <a href="https://github.com/SenseiIssei/fude"><img src="assets/cards/fude.svg" width="49%" alt="fude" /></a>
   <a href="https://github.com/SenseiIssei/Sensei"><img src="assets/cards/sensei.svg" width="49%" alt="Sensei" /></a>
   <a href="https://github.com/SenseiIssei/Odysync"><img src="assets/cards/odysync.svg" width="49%" alt="Odysync" /></a>
-  <a href="https://github.com/SenseiIssei/Caruspex"><img src="assets/cards/caruspex.svg" width="49%" alt="Caruspex" /></a>
+  <a href="https://github.com/SenseiIssei/Pythia"><img src="assets/cards/pythia.svg" width="49%" alt="Pythia" /></a>
+  <a href="https://github.com/SenseiIssei/lean-agent"><img src="assets/cards/lean-agent.svg" width="49%" alt="lean-agent" /></a>
   <a href="https://mercysf.app"><img src="assets/cards/mercysf.svg" width="49%" alt="Mercy SF" /></a>
-  <a href="https://github.com/SenseiIssei/CodeForge"><img src="assets/cards/codeforge.svg" width="49%" alt="CodeForge" /></a>
 </p>
 
 <p align="center"><sub>There are usually a couple more experiments quietly running in the background.</sub></p>
