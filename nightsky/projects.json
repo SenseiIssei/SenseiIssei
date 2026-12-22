@@ -57,18 +57,6 @@
     ]
   },
   {
-    "id": "lean-agent",
-    "name": "lean-agent",
-    "repo": "SenseiIssei/lean-agent",
-    "kanji": "軽",
-    "desc": "A skill that makes coding agents write software with little RAM and an idle CPU, and prove it.",
-    "stack": [
-      "Agent skill",
-      "PowerShell",
-      "Shell"
-    ]
-  },
-  {
     "id": "mercysf",
     "name": "Mercy SF",
     "repo": "SenseiIssei/MercySF",
