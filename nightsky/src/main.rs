@@ -1,20 +1,17 @@
-//! nightsky renders the animated SVGs on my GitHub profile.
+//! nightsky renders the city and the good night on my GitHub profile.
 //!
-//!     cargo run --release -- [banner|footer|cards|skyline|langs ...]
+//!     cargo run --release -- [footer|skyline ...]
 //!
 //! No arguments renders everything into ../assets. The GitHub API is read with
 //! PROFILE_TOKEN if set (sees private repos), otherwise GITHUB_TOKEN.
 
 use base64::Engine;
 use serde_json::{json, Value};
-use std::{collections::HashMap, env, error::Error, fmt::Write, fs, path::PathBuf};
+use std::{env, error::Error, fmt::Write, fs, path::PathBuf};
 
 type Res<T> = Result<T, Box<dyn Error>>;
 
 const USER: &str = "SenseiIssei";
-
-/// Repos that only duplicate another one and would count its code twice.
-const SKIP_REPOS: &[&str] = &["Caruspex-private-archive", "SF-Assistant-Private", "Lovebyte-certs"];
 
 const INK: &str = "#07061a";
 const LILAC: &str = "#c9b8ff";
@@ -52,61 +49,18 @@ text{font-family:$SANS}
 fn main() -> Res<()> {
     let args: Vec<String> = env::args().skip(1).collect();
     let jobs: Vec<&str> = if args.is_empty() {
-        vec!["banner", "footer", "cards", "skyline", "langs"]
+        vec!["footer", "skyline"]
     } else {
         args.iter().map(String::as_str).collect()
     };
-    fs::create_dir_all(root().join("assets/cards"))?;
     for job in jobs {
         match job {
-            "banner" => save("assets/banner.svg", &banner()?)?,
             "footer" => save("assets/footer.svg", &footer()?)?,
             "skyline" => save("assets/skyline.svg", &skyline()?)?,
-            "langs" => save("assets/langs.svg", &langs()?)?,
-            "cards" => {
-                let projects: Vec<Value> = serde_json::from_str(&fs::read_to_string(here().join("projects.json"))?)?;
-                for p in &projects {
-                    save(&format!("assets/cards/{}.svg", p["id"].as_str().unwrap_or("x")), &card(p)?)?;
-                }
-            }
             other => return Err(format!("unknown job: {other}").into()),
         }
     }
     Ok(())
-}
-
-// ---------------------------------------------------------------- banner
-
-fn banner() -> Res<String> {
-    let (w, h) = (1200.0, 300.0);
-    let mut rng = Rng(0x00b4_9e11);
-    let mut s = open(w, h, 18.0);
-    s += &glow_defs();
-    s += &css(r#"
-.type{clip-path:inset(0 100% 0 0);animation:type 2.6s steps(44,end) 1.6s forwards}
-@keyframes type{to{clip-path:inset(0 0 0 0)}}
-.cur{fill:$MAGENTA;opacity:0;animation:blink 1s step-end 4.2s infinite}
-@keyframes blink{0%{opacity:1}50%{opacity:0}}
-"#);
-    s += r#"<g clip-path="url(#clip)">"#;
-    write!(s, r#"<image class="kb" href="{}" width="{w}" height="{h}" preserveAspectRatio="xMidYMid slice"/>"#, jpg("assets/img/banner.jpg")?)?;
-    s += r#"<circle class="pulse" cx="951" cy="126" r="170" fill="url(#glow)"/>"#;
-    s += &fill(r#"<linearGradient id="shade" x1="0" x2="1"><stop offset="0" stop-color="$INK" stop-opacity=".88"/><stop offset=".5" stop-color="$INK" stop-opacity=".35"/><stop offset=".75" stop-color="$INK" stop-opacity="0"/></linearGradient><rect width="1200" height="300" fill="url(#shade)"/>"#);
-    s += &stars(&mut rng, 70, (0.0, 640.0), (0.0, 230.0));
-    s += &fireflies(&mut rng, 16, (60.0, 1150.0), (150.0, 300.0));
-    s += &bats(&mut rng, 3, w, h);
-    s += &fill(&format!(
-        r##"<text class="fade" x="72" y="94" font-size="19" letter-spacing="8" fill="$LILAC">夜更かしの開発者</text>
-<text class="rise" x="66" y="168" font-size="76" font-weight="300" letter-spacing="16" fill="$MOON" style="animation-delay:.3s">JAKOB</text>
-<path class="draw" d="M72 188H340" stroke="$MAGENTA" stroke-width="2" style="animation-delay:1s"/>
-<g class="type"><text class="mono" x="72" y="226" font-size="19" fill="#e8dcff" textLength="{tl}" lengthAdjust="spacingAndGlyphs">C++ machine vision by day, Rust after hours</text></g>
-<rect class="cur" x="{cx}" y="210" width="9" height="20"/>"##,
-        tl = 500,
-        cx = 72 + 500 + 6
-    ));
-    s += "</g>";
-    s += &frame(w, h, 18.0);
-    Ok(s + "</svg>")
 }
 
 // ---------------------------------------------------------------- footer
@@ -126,49 +80,6 @@ fn footer() -> Res<String> {
         r#"<text class="fade" x="600" y="112" text-anchor="middle" font-size="30" font-weight="300" letter-spacing="14" fill="$MOON">おやすみ</text>
 <text class="fade" x="600" y="146" text-anchor="middle" font-size="14" letter-spacing="5" fill="$LILAC" style="animation-delay:.8s">GOOD NIGHT, AND THANKS FOR STOPPING BY</text>"#,
     );
-    s += "</g>";
-    s += &frame(w, h, 18.0);
-    Ok(s + "</svg>")
-}
-
-// ---------------------------------------------------------------- project cards
-
-fn card(p: &Value) -> Res<String> {
-    let (w, h) = (800.0, 420.0);
-    let id = p["id"].as_str().ok_or("project without id")?;
-    let mut rng = Rng(id.bytes().fold(0x9e37_79b9_7f4a_7c15, |a, b| a.rotate_left(5) ^ b as u64));
-    let stars_n = p["repo"].as_str().and_then(|r| api(&format!("https://api.github.com/repos/{r}")).ok()).and_then(|v| v["stargazers_count"].as_u64()).unwrap_or(0);
-
-    let mut s = open(w, h, 18.0);
-    s += &css("");
-    s += r#"<g clip-path="url(#clip)">"#;
-    write!(s, r#"<image class="kb" href="{}" width="{w}" height="{h}" preserveAspectRatio="xMidYMid slice"/>"#, jpg(&format!("assets/img/{id}.jpg"))?)?;
-    s += &fill(r#"<linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset=".3" stop-color="$INK" stop-opacity="0"/><stop offset=".62" stop-color="$INK" stop-opacity=".7"/><stop offset="1" stop-color="$INK" stop-opacity=".96"/></linearGradient><rect width="800" height="420" fill="url(#shade)"/>"#);
-    s += &stars(&mut rng, 26, (0.0, w), (0.0, 200.0));
-    s += &fireflies(&mut rng, 7, (0.0, w), (180.0, 420.0));
-
-    // Kanji down the right edge, one glyph per line.
-    for (i, ch) in p["kanji"].as_str().unwrap_or("").chars().enumerate() {
-        write!(s, r#"<text class="fade" x="748" y="{}" font-size="30" text-anchor="middle" fill="{MOON}" opacity=".92" style="animation-delay:{:.1}s">{ch}</text>"#, 64 + i * 40, 0.4 + i as f64 * 0.3)?;
-    }
-
-    let name = esc(p["name"].as_str().unwrap_or(id));
-    write!(s, r#"<text class="rise" x="40" y="250" font-size="50" font-weight="600" letter-spacing="2" fill="{MOON}">{name}"#)?;
-    if stars_n > 0 {
-        write!(s, r#"<tspan dx="18" font-size="24" font-weight="400" fill="{LILAC}">★ {stars_n}</tspan>"#)?;
-    }
-    s += "</text>";
-    write!(s, r#"<path class="draw" d="M42 268H220" stroke="{MAGENTA}" stroke-width="2" style="animation-delay:.5s"/>"#)?;
-    let mut lines = wrap(p["desc"].as_str().unwrap_or(""), 54);
-    if lines.len() > 2 {
-        lines.truncate(2);
-        lines[1].push('…');
-    }
-    for (i, line) in lines.iter().enumerate() {
-        write!(s, r##"<text class="fade" x="40" y="{}" font-size="24" fill="#e4dbff" style="animation-delay:.6s">{}</text>"##, 306 + i * 32, esc(line))?;
-    }
-    let stack: Vec<&str> = p["stack"].as_array().map(|a| a.iter().filter_map(Value::as_str).collect()).unwrap_or_default();
-    write!(s, r#"<text class="mono fade" x="40" y="394" font-size="19" letter-spacing="1.5" fill="{TEAL}" style="animation-delay:1s">{}</text>"#, esc(&stack.join("  ·  ")))?;
     s += "</g>";
     s += &frame(w, h, 18.0);
     Ok(s + "</svg>")
@@ -269,95 +180,6 @@ fn skyline() -> Res<String> {
     Ok(s + "</svg>")
 }
 
-// ---------------------------------------------------------------- languages
-
-fn langs() -> Res<String> {
-    // /user/repos includes private repos but needs a user token, which CI only has via PROFILE_TOKEN.
-    let url = if env::var("PROFILE_TOKEN").is_ok() || env::var("CI").is_err() {
-        "https://api.github.com/user/repos?affiliation=owner&per_page=100".to_string()
-    } else {
-        format!("https://api.github.com/users/{USER}/repos?per_page=100")
-    };
-    let repos = api(&url)?;
-    let mut bytes: HashMap<String, u64> = HashMap::new();
-    let mut counted = 0;
-    for r in repos.as_array().ok_or("repo list is not an array")? {
-        let name = r["name"].as_str().unwrap_or("");
-        if r["fork"].as_bool() == Some(true) || r["archived"].as_bool() == Some(true) || SKIP_REPOS.contains(&name) {
-            continue;
-        }
-        let Some(langs_url) = r["languages_url"].as_str() else { continue };
-        if let Some(map) = api(langs_url)?.as_object() {
-            for (lang, n) in map {
-                *bytes.entry(lang.clone()).or_default() += n.as_u64().unwrap_or(0);
-            }
-            counted += 1;
-        }
-    }
-    let sum = bytes.values().sum::<u64>().max(1) as f64;
-    let mut list: Vec<(String, f64)> = bytes.into_iter().map(|(k, v)| (k, v as f64 / sum)).collect();
-    list.sort_by(|a, b| b.1.total_cmp(&a.1));
-    let other: f64 = list.iter().skip(7).map(|x| x.1).sum();
-    list.truncate(7);
-    if other > 0.0 {
-        list.push(("Other".into(), other));
-    }
-
-    let (w, h) = (1200.0, 190.0);
-    let mut rng = Rng(0x0001_a265);
-    let mut s = open(w, h, 18.0);
-    s += &fill(r##"<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b0924"/><stop offset="1" stop-color="#1d1340"/></linearGradient></defs>"##);
-    s += &css(r#"
-.seg{transform-box:fill-box;transform-origin:left;transform:scaleX(0);animation:grow 1.2s cubic-bezier(.2,.8,.2,1) forwards}
-@keyframes grow{to{transform:scaleX(1)}}
-"#);
-    s += r#"<g clip-path="url(#clip)"><rect width="1200" height="190" fill="url(#bg)"/>"#;
-    s += &stars(&mut rng, 50, (0.0, w), (0.0, h));
-    s += &fill(&format!(
-        r#"<text class="fade" x="40" y="48" font-size="15" letter-spacing="6" fill="$LILAC">WHAT I WRITE</text>
-<text class="fade" x="1160" y="48" text-anchor="end" font-size="15" letter-spacing="1" fill="$LILAC" opacity=".7">by bytes across {counted} repositories</text>"#
-    ));
-    let (bx, bwid) = (40.0, 1120.0);
-    let mut x = bx;
-    for (i, (lang, share)) in list.iter().enumerate() {
-        let seg = bwid * share;
-        write!(s, r#"<rect class="seg" x="{x:.1}" y="74" width="{:.1}" height="10" fill="{}" style="animation-delay:{:.2}s"/>"#, (seg - 2.0).max(1.0), lang_color(lang), 0.3 + i as f64 * 0.12)?;
-        x += seg;
-    }
-    let colw = bwid / list.len().max(1) as f64;
-    for (i, (lang, share)) in list.iter().enumerate() {
-        let lx = bx + i as f64 * colw;
-        write!(
-            s,
-            r#"<g class="fade" style="animation-delay:{:.2}s"><circle cx="{:.1}" cy="127" r="6" fill="{}"/><text x="{:.1}" y="134" font-size="20" fill="{MOON}">{}</text><text class="mono" x="{:.1}" y="162" font-size="16" fill="{LILAC}">{:.1}%</text></g>"#,
-            0.8 + i as f64 * 0.1,
-            lx + 5.0,
-            lang_color(lang),
-            lx + 18.0,
-            esc(lang),
-            lx + 18.0,
-            share * 100.0
-        )?;
-    }
-    s += "</g>";
-    s += &frame(w, h, 18.0);
-    Ok(s + "</svg>")
-}
-
-fn lang_color(lang: &str) -> &'static str {
-    match lang {
-        "Rust" => MAGENTA,
-        "TypeScript" => "#8c9bff",
-        "Python" => TEAL,
-        "JavaScript" => "#c9a7ff",
-        "C++" => WARM,
-        "Java" => "#ff9b71",
-        "Swift" => "#ffb3c7",
-        "C#" => "#7fd88f",
-        _ => "#5b5585",
-    }
-}
-
 // ---------------------------------------------------------------- shared pieces
 
 fn open(w: f64, h: f64, rx: f64) -> String {
@@ -437,26 +259,6 @@ fn bats(rng: &mut Rng, n: usize, w: f64, h: f64) -> String {
     s
 }
 
-fn wrap(text: &str, width: usize) -> Vec<String> {
-    let mut lines = vec![String::new()];
-    for word in text.split_whitespace() {
-        let line = lines.last_mut().unwrap();
-        if !line.is_empty() && line.chars().count() + 1 + word.chars().count() > width {
-            lines.push(word.to_string());
-        } else {
-            if !line.is_empty() {
-                line.push(' ');
-            }
-            line.push_str(word);
-        }
-    }
-    lines
-}
-
-fn esc(t: &str) -> String {
-    t.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;")
-}
-
 fn jpg(rel: &str) -> Res<String> {
     let bytes = fs::read(root().join(rel)).map_err(|e| format!("{rel}: {e}"))?;
     Ok(format!("data:image/jpeg;base64,{}", base64::engine::general_purpose::STANDARD.encode(bytes)))
@@ -468,26 +270,14 @@ fn save(rel: &str, svg: &str) -> Res<()> {
     Ok(())
 }
 
-fn here() -> PathBuf {
-    PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-}
-
 fn root() -> PathBuf {
-    here().join("..")
+    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("..")
 }
 
 // ---------------------------------------------------------------- GitHub API
 
 fn token() -> Option<String> {
     ["PROFILE_TOKEN", "GITHUB_TOKEN"].iter().filter_map(|k| env::var(k).ok()).find(|t| !t.is_empty())
-}
-
-fn api(url: &str) -> Res<Value> {
-    let mut req = ureq::get(url).set("User-Agent", "nightsky").set("Accept", "application/vnd.github+json");
-    if let Some(t) = token() {
-        req = req.set("Authorization", &format!("Bearer {t}"));
-    }
-    Ok(req.call()?.into_json()?)
 }
 
 fn graphql(query: &str, variables: Value) -> Res<Value> {

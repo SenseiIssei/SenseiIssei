@@ -1,38 +1,34 @@
-<img src="assets/banner.svg" width="100%" alt="Jakob, C++ machine vision by day, Rust after hours" />
+<img src="assets/arcade/hero.svg" width="100%" alt="A corridor in the style of an old shooter. A bug comes closer and gets fixed. The status bar shows my face and my star count." />
+
+I've been writing code since I was 16. By day it's C++ machine vision for automotive production: cameras, algorithms and a tight cycle time. At night I build the tools I wish already existed. Usually open source, usually privacy first, always because I got curious about something and couldn't let it go.
+
+<img src="assets/arcade/terminal.svg" width="100%" alt="OS: Linux. Day: C++, machine vision. Night: Rust, open source. Uptime: since I was 16. Memory: as little as I can." />
 
 <br/>
 
-Somewhere between too much coffee and stubborn optimism, I build software that mostly does what it's told.
-
-I've been writing code since I was 16. I started because turning nothing into something that actually runs felt like the closest thing to magic I could get my hands on, and that feeling never really wore off.
-
-By day I write C++ machine vision software for automotive production: cameras, algorithms and a tight cycle time. The rest of the time I build the tools I wish already existed. Usually open source, usually privacy-first, always because I got curious about something and couldn't let it go.
-
-<br/>
+<img src="assets/arcade/select.svg" width="100%" alt="Select a game" />
 
 <p align="center">
-  <a href="https://github.com/SenseiIssei/Caruspex"><img src="assets/cards/caruspex.svg" width="49%" alt="Caruspex" /></a>
-  <a href="https://github.com/SenseiIssei/fude"><img src="assets/cards/fude.svg" width="49%" alt="fude" /></a>
-  <a href="https://github.com/SenseiIssei/Sensei"><img src="assets/cards/sensei.svg" width="49%" alt="Sensei" /></a>
-  <a href="https://github.com/SenseiIssei/Odysync"><img src="assets/cards/odysync.svg" width="49%" alt="Odysync" /></a>
-  <a href="https://github.com/SenseiIssei/Pythia"><img src="assets/cards/pythia.svg" width="49%" alt="Pythia" /></a>
-  <a href="https://mercysf.app"><img src="assets/cards/mercysf.svg" width="49%" alt="Mercy SF" /></a>
+  <a href="https://github.com/SenseiIssei/Caruspex"><img src="assets/arcade/caruspex.svg" width="49%" alt="Caruspex, car diagnosis for every brand" /></a>
+  <a href="https://github.com/SenseiIssei/fude"><img src="assets/arcade/fude.svg" width="49%" alt="fude, painting app for pen tablets" /></a>
+  <a href="https://github.com/SenseiIssei/Sensei"><img src="assets/arcade/sensei.svg" width="49%" alt="Sensei, self-hosted AI workspace" /></a>
+  <a href="https://github.com/SenseiIssei/Odysync"><img src="assets/arcade/odysync.svg" width="49%" alt="Odysync, software and driver updates" /></a>
+  <a href="https://github.com/SenseiIssei/Pythia"><img src="assets/arcade/pythia.svg" width="49%" alt="Pythia, paper trading cockpit" /></a>
+  <a href="https://mercysf.app"><img src="assets/arcade/mercysf.svg" width="49%" alt="Mercy SF, plays Shakes &amp; Fidget for you" /></a>
 </p>
-
-<p align="center"><sub>There are usually a couple more experiments quietly running in the background.</sub></p>
 
 <br/>
 
-<img src="assets/langs.svg" width="100%" alt="Languages by bytes across my repositories" />
-
-Mostly Rust, Python and TypeScript/React these days, with C++, C# and Java never far away. For the desktop side I lean on Tauri, and everything runs on Linux.
+<img src="assets/arcade/languages.svg" width="100%" alt="Languages by bytes across my repositories" />
 
 <img src="assets/skyline.svg" width="100%" alt="Contributions of the last year as a city at night" />
 
-<sub>Everything above is rendered by [nightsky](nightsky), a small Rust tool in this repo that redraws the city every night.</sub>
+<sub>The pixels are drawn by [arcade](arcade), the city by [nightsky](nightsky). Both live in this repo and redraw themselves.</sub>
 
 <br/>
 
-If you're working on something interesting, or just want to talk shop, hmu. And if something I made saved you some time, you can buy me a coffee on [Ko-fi](https://ko-fi.com/senseiissei).
+<a href="https://github.com/sponsors/SenseiIssei"><img src="assets/arcade/coin.svg" width="100%" alt="Insert coin: my GitHub Sponsors page" /></a>
+
+Working on something interesting, or just want to talk shop? hmu. If something I made saved you some time, there is [GitHub Sponsors](https://github.com/sponsors/SenseiIssei) and [Ko-fi](https://ko-fi.com/senseiissei).
 
 <img src="assets/footer.svg" width="100%" alt="Good night" />
