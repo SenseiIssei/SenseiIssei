@@ -123,6 +123,38 @@ def costs(rows):
     return page(W, H, 6, alt, style, g.svg() + body + f'<g class="cur">{cursor}</g>')
 
 
+PARTS = [
+("BLE ADAPTER", "FOR THE IPHONE APP", 37, ["...KKKKKKKKKK...", "..KssssssssssK..", "..KsBBBBBBBBsK..", "..KsBBWBBBBBsK..", "..KsBBWWBBBBsK..", "..KsBBWBBBBBsK..", "..KssssssssssK..", "..KKKKKKKKKKKK..", "...KYKYKYKYK....", "...KYKYKYKYK...."]),
+("CANABLE", "RAW CAN OVER USB", 25, ["................", "...GGGGGGGGGG...", "SSSGKKGGGLGGGOO.", "SssGKKGGGGGGGOO.", "SssGKKGKKKGGGGG.", "SssGGGGKKKGGGOO.", "SSSGLGGKKKGGGOO.", "...GGGGGGGGGG...", "................"]),
+("OBDLINK MX+", "THE ONE TESTERS ASK FOR", 165, ["...KKKKKKKKKK...", "..KRRRRRRRRRRK..", "..KRddddddddRK..", "..KRdWdWdWdWRK..", "..KRddddddddRK..", "..KRRRRRRRRRRK..", "..KLRRRRRRRRRK..", "..KKKKKKKKKKKK..", "...KYKYKYKYK....", "...KYKYKYKYK...."]),
+("ANDROID PHONE", "USED. I ONLY OWN AN IPHONE", 130, ["....KKKKKKKK....", "....KssssssK....", "....KLLLLLLK....", "....KLKLLKLK....", "....KLLLLLLK....", "....KGGGGGGK....", "....KGGGGGGK....", "....KGGGGGGK....", "....KssKKssK....", "....KKKKKKKK...."]),
+("J2534 INTERFACE", "WHAT WORKSHOPS USE", 200, ["................", ".KKKKKKKKKKKK...", ".KOOOOOOOOOOKKK.", ".KOWWWWWWOOOKsK.", ".KOWKKKKWOOOKsK.", ".KOWWWWWWOLOKsK.", ".KOOOOOOOOOOKKK.", ".KKKKKKKKKKKK...", "................"]),
+("OLD CONTROL UNITS", "A TEST CAR ON THE DESK", 80, ["................", "KSSSSSSSSSSSSSSK", "KSsssssssssssssK", "KSsKKKKKKKKKKssK", "KSsKYYYYYYYYKssK", "KSsKKKKKKKKKKssK", "KSsssssssssssssK", "KKKKKKKKKKKKKKKK", "..Y.Y.Y.Y.Y.Y..."])]
+PARTS_C = {"K": "#0b0c14", "s": STEEL, "S": SILVER, "B": BLUE, "W": WHITE, "Y": YELLOW, "G": GREEN, "L": LIME, "O": ORANGE, "R": RED, "d": WINE}
+
+
+def parts(rows):
+    """An old item shop. The cursor walks from part to part."""
+    W, H, ROW, TOP = 220, 25 + 22 * len(rows) + 19, 22, 24
+    g = window(Grid(), W, H).text(18, 8, "PARTS I STILL NEED TO TEST", YELLOW).rect(10, 18, W - 20, 1, SLATE)
+    body = ""
+    for i, (name, note, price, art) in enumerate(rows):
+        y = TOP + i * ROW
+        g.rect(18, y, 22, 18, SLATE).rect(19, y + 1, 20, 16, NAVY)
+        body += f'<g class="i{i}">{Grid().art(21, y + 9 - len(art) // 2, art, PARTS_C).svg()}</g>'
+        v = f"{price} \u20ac"
+        g.text(46, y + 2, name, WHITE).text(46, y + 12, note, SILVER, SMALL).text(W - 12 - width(v), y + 2, v, WHITE)
+    y = TOP + len(rows) * ROW
+    total = f"{sum(r[2] for r in rows)} \u20ac"
+    g.rect(10, y, W - 20, 1, SLATE).text(18, y + 5, "ROUGHLY IN TOTAL", SILVER).text(W - 12 - width(total), y + 5, total, YELLOW)
+    n, step = len(rows), 1.5
+    style = moves("cur", n * step, [(k * step, 0, k * ROW) for k in range(n)]) + "".join(
+        f".i{k}{{animation:i{k} {n*step:g}s step-end infinite}}@keyframes i{k}{{0%{{transform:none}}"
+        + "".join(f"{(k*step+a)/(n*step)*100:.2f}%{{transform:translateY({d}px)}}" for a, d in ((.05, -1), (.35, 0), (.65, -1), (.95, 0))) + "}" for k in range(n))
+    alt = "Parts I still need to test: " + ", ".join(f"{r[0].lower()} about {r[2]} euros" for r in rows)
+    return page(W, H, 6, alt, style, g.svg() + body + f'<g class="cur">{Grid().text(10, TOP + 5, ">", YELLOW).svg()}</g>')
+
+
 ICONS = {
 "caruspex": (["......RRRRRR......", ".....RwwRwwwR.....", "....RwwwRwwwwR....", ".RRRRRRRRRRRRRRRR.", "RRRRRRRRRRRRRRRRRY", "RRRRRRRRRRRRRRRRRY", "ddKKKKddddddKKKKdd", "..KssK......KssK..", "..KKKK......KKKK.."],
     {"R": RED, "w": SKY, "d": WINE, "K": "#0b0c14", "s": SILVER, "Y": YELLOW}),
@@ -146,6 +178,7 @@ def card(key, name, lines):
 out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "..", "assets", "pixel")
 files = {"drive": banner(),
     "costs": costs([("SERVER", 14), ("CLAUDE AND OTHER TOOLS", 210), ("APPLE DEVELOPER ACCOUNT", 8)]),
+    "parts": parts(PARTS),
     "caruspex": card("caruspex", "CARUSPEX", ["CAR DIAGNOSIS", "FOR EVERY BRAND"]),
     "fude": card("fude", "FUDE", ["PAINTING APP", "FOR PEN TABLETS"]),
     "sensei": card("sensei", "SENSEI", ["SELF-HOSTED", "AI WORKSPACE"]),
