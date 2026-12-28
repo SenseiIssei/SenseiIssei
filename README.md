@@ -19,8 +19,8 @@ I wanted a painting app that's just there when I feel like drawing, so I made on
 **[Sensei](https://github.com/SenseiIssei/Sensei)**<br>
 Coding agents read a lot of logs. This makes them shorter before the model gets them, and the agent can still get the full thing if it needs it.
 
-**[Pythia](https://github.com/SenseiIssei/Pythia)**<br>
-Where I try out trading ideas with play money on real prices. Most of them were bad, and you can read every single one.
+**[Chartaurus](https://github.com/SenseiIssei/Chartaurus)**<br>
+A trading app for your own exchange accounts, with play money if you just want to look around. It used to be called Pythia. No strategy in it is known to make money.
 
 **[Mercy SF](https://mercysf.app)**<br>
 Plays the daily stuff in Shakes & Fidget for you.
