@@ -1,14 +1,7 @@
 name: Profile
 
 on:
-  schedule:
-    # Everything once a night, the star counts in all the other hours.
-    - cron: "17 3 * * *"
-    - cron: "17 0-2,4-23 * * *"
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ["nightsky/**", "arcade/**", ".github/workflows/profile.yml"]
 
 permissions:
   contents: write
@@ -22,22 +15,17 @@ jobs:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       # Optional read-only token; with it the languages also count private repos.
       PROFILE_TOKEN: ${{ secrets.PROFILE_TOKEN }}
-      HOURLY: ${{ github.event.schedule == '17 0-2,4-23 * * *' }}
     steps:
       - uses: actions/checkout@v5
       - run: python3 arcade/draw.py stars
-      - if: env.HOURLY != 'true'
-        run: python3 arcade/draw.py still
-      - if: env.HOURLY != 'true' && env.PROFILE_TOKEN != ''
+      - run: python3 arcade/draw.py still
+      - if: env.PROFILE_TOKEN != ''
         run: python3 arcade/draw.py langs
-      - if: env.HOURLY != 'true'
-        uses: dtolnay/rust-toolchain@stable
-      - if: env.HOURLY != 'true'
-        uses: Swatinem/rust-cache@v2
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
         with:
           workspaces: nightsky
-      - if: env.HOURLY != 'true'
-        run: cargo run --release --manifest-path nightsky/Cargo.toml -- skyline
+      - run: cargo run --release --manifest-path nightsky/Cargo.toml -- skyline
       - name: Commit if anything changed
         run: |
           git config user.name "github-actions[bot]"

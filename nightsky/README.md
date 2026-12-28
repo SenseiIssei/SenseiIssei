@@ -7,4 +7,4 @@ cargo run --release              # both
 cargo run --release -- skyline   # or just one: footer skyline
 ```
 
-It reads the GitHub API with `PROFILE_TOKEN` if set, otherwise `GITHUB_TOKEN`. The illustration in `../assets/img` was generated locally with Flux.2 Klein in ComfyUI. A GitHub Action runs it every night and commits whatever changed.
+It reads the GitHub API with `PROFILE_TOKEN` if set, otherwise `GITHUB_TOKEN`. The illustration in `../assets/img` was generated locally with Flux.2 Klein in ComfyUI. A GitHub Action runs it when I start it by hand and commits whatever changed.

@@ -12,4 +12,4 @@ python arcade/sponsors.py        # the Sponsors page, into assets/pixel
 - `hero.py` is a raycaster. It walks one lap through the corridor, 16 pictures, and packs them into one PNG with a palette.
 - `games.py` has one title screen per project, `screens.py` the rest.
 
-A GitHub Action redraws whatever shows a star count every hour.
+A GitHub Action redraws everything when I start it by hand.
