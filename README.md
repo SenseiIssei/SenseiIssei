@@ -31,6 +31,6 @@ Mostly Rust, TypeScript and Python. Everything is open source under the MIT lice
 
 If something breaks or you have an idea, open an issue or write me at [dev@senseiissei.dev](mailto:dev@senseiissei.dev).
 
-I'm also saving up for a year in Japan, I've wanted that for just as long as I've been coding. If one of the apps helped you and you want to help with that, there's my [PayPal](https://paypal.me/DevMercySF), or [Ko-fi](https://ko-fi.com/senseiissei) if you like that better.
+I'm also saving up for a year in Japan, I've wanted that for just as long as I've been coding. If one of the apps helped you and you want to help with that, there's [GitHub Sponsors](https://github.com/sponsors/SenseiIssei), my [PayPal](https://paypal.me/DevMercySF), or [Ko-fi](https://ko-fi.com/senseiissei) if you like that better.
 
 [senseiissei.dev](https://senseiissei.dev) · [X](https://x.com/SenseiIssei626)
